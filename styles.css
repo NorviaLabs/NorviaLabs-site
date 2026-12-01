@@ -265,7 +265,8 @@ code {
   list-style: none;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-company summary {
   display: block;
   padding: 7px 12px;
   border-radius: 999px;
@@ -274,13 +275,59 @@ code {
   transition: color 0.15s, background-color 0.15s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-company summary:hover {
   color: var(--text);
   background: rgba(255, 255, 255, 0.05);
 }
 
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current="page"],
+.nav-company:has(a[aria-current="page"]) summary {
   color: var(--text);
+}
+
+.nav-company {
+  position: relative;
+}
+
+.nav-company summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-company summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-company summary svg {
+  width: 12px;
+  height: 12px;
+}
+
+.nav-company[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.nav-company ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 961px) {
+  .nav-company ul {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 140px;
+    padding: 6px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--bg);
+  }
 }
 
 .nav-end {
@@ -370,7 +417,8 @@ code {
     padding: 8px var(--gutter) 18px;
     gap: 0;
   }
-  .nav.open .nav-links a {
+  .nav.open .nav-links a,
+  .nav.open .nav-company summary {
     padding: 13px 4px;
     font-size: 1.0625rem;
     color: var(--text);
@@ -380,8 +428,11 @@ code {
   .nav.open .nav-links a:hover {
     background: transparent;
   }
-  .nav.open .nav-links li:last-child a {
+  .nav.open .nav-links > li:last-child a {
     border-bottom: 0;
+  }
+  .nav.open .nav-company ul {
+    padding-left: 16px;
   }
 }
 

@@ -8,17 +8,26 @@
     el.textContent = String(new Date().getFullYear());
   });
 
-  /* ---------- Mobile menu ---------- */
+  /* ---------- Navigation ---------- */
 
   var nav = document.querySelector("[data-nav]");
   var menu = document.querySelector("[data-menu]");
   if (nav && menu) {
+    var company = nav.querySelector(".nav-company");
     menu.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       menu.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open && company) company.open = false;
+    });
+    document.addEventListener("click", function (e) {
+      if (company && company.open && !company.contains(e.target)) company.open = false;
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("open")) {
+      if (e.key !== "Escape") return;
+      if (company && company.open) {
+        company.open = false;
+        company.querySelector("summary").focus();
+      } else if (nav.classList.contains("open")) {
         nav.classList.remove("open");
         menu.setAttribute("aria-expanded", "false");
         menu.focus();
