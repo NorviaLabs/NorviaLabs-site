@@ -1242,11 +1242,15 @@ main > .wrap:last-child {
 .stages {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--stage-columns, 3), minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line-2);
+}
+
+.hiring-roles {
+  --stage-columns: 2;
 }
 
 .rung,
@@ -1298,7 +1302,8 @@ main > .wrap:last-child {
 }
 
 .rung h3,
-.stage h3 {
+.stage h3,
+.hiring-roles h2 {
   font-size: clamp(1.5rem, 2.2vw, 1.875rem);
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -1387,6 +1392,16 @@ main > .wrap:last-child {
   color: var(--text-3);
   font-size: 0.8125rem;
   font-weight: 500;
+}
+
+.hiring-roles .text-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hiring-roles .gate {
+  margin-top: 0;
 }
 
 @media (max-width: 960px) {

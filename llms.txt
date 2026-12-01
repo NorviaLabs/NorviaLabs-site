@@ -17,6 +17,7 @@ Every product keeps agents bounded, keeps people in charge of anything that chan
 - [Roadmap](https://norvialabs.com/roadmap/): the three stages (developers, teams, companies), now/next/later, business model, and what Norvia Labs won't build
 - [Building Forge](https://norvialabs.com/building-forge/): How Forge was built and the decisions behind it
 - [Company](https://norvialabs.com/about/): Why now, how we work, and the founder
+- [Careers](https://norvialabs.com/careers/): Software engineering and go-to-market internships, with application instructions
 - [Contact](https://norvialabs.com/contact/): Get in touch or ask for early access
 
 ## People

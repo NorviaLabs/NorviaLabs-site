@@ -28,7 +28,7 @@ npx serve .
 
 | What | Where |
 | --- | --- |
-| Pages | `index.html`, `platform/`, `roadmap/`, `products/forge/`, `conclave/`, `building-forge/`, `about/`, `contact/` |
+| Pages | `index.html`, `platform/`, `roadmap/`, `products/forge/`, `conclave/`, `building-forge/`, `about/`, `careers/`, `contact/` |
 | Contact form backend | `data/contact-config.js` (Web3Forms access key) |
 | Colours, type, layout | `styles.css` (tokens on `:root`) |
 | Crawlers | `llms.txt`, `sitemap.xml`, JSON-LD in each page head |
@@ -42,6 +42,7 @@ npx serve .
 | `/platform/` | `platform/index.html` |
 | `/roadmap/` | `roadmap/index.html` |
 | `/about/` | `about/index.html` |
+| `/careers/` | `careers/index.html` |
 | `/contact/` | `contact/index.html` |
 
 `/ideas/`, `/experiments/`, `experiments.html`, `about.html` and `contact.html` are redirect stubs for old links.
